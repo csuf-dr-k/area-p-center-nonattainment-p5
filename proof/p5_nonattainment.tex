@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathcal{Q}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{Non-attainment of the Continuous-Area Five-Center Radius\\
+       by Any Finite Demand Set in the Unit Square}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+We show that no finite subset of the unit square has the same optimal
+Euclidean five-center radius as the entire square. The argument constructs
+an exact algebraic five-center covering and a perturbation direction for
+each facility such that every prescribed finite demand set admits a
+strictly smaller radius. Exact contact equations, a thirteen-triangle
+covering certificate, and strict first-order inequalities establish this
+finite-demand improvement. The identification of the constructed radius
+with the global continuous-area optimum relies explicitly on the
+five-equal-circle covering theorem of Heppes and Melissen (1997).
+The construction and finite-demand argument have been verified in
+Lean~4 with Mathlib; the cited global optimality theorem is an explicitly
+identified external mathematical input.
+\end{abstract}
+
+\section{Problem and result}
+
+Let \(\Q=[0,1]^2\). Facilities may be located anywhere in \(\Q\), and
+distances are Euclidean. For a nonempty set \(X\subseteq\Q\), define
+\begin{equation}\label{eq:radius}
+ R_5(X)=\inf_{(f_0,\ldots,f_4)\in\Q^5}
+       \sup_{x\in X}\min_{0\le i\le4}\|x-f_i\|_2.
+\end{equation}
+For the empty demand set put \(R_5(\varnothing)=0\). Compactness implies
+that the infimum in~\eqref{eq:radius} is attained when \(X\) is finite
+or \(X=\Q\). We write \(R_5^*=R_5(\Q)\) for the continuous-area optimum.
+
+Restricting facility locations to \(\Q\) causes no loss for this
+problem: projecting an arbitrary point of \(\R^2\) coordinatewise onto
+the square weakly decreases its Euclidean distance to every point of
+\(\Q\).
+
+\begin{theorem}[Finite-demand non-attainment for \(p=5\)]\label{thm:main}
+For every finite set \(V\subseteq\Q\),
+\begin{equation}\label{eq:main}
+ R_5(V)<R_5^*.
+\end{equation}
+In particular, no finite demand set in the square can attain the
+optimal continuous-area five-center radius.
+\end{theorem}
+
+The proof has two logically distinct parts. The finite-demand strict
+improvement is established by an explicit, exact construction. The
+identification of the construction's radius with \(R_5^*\) invokes the
+published global optimality result for five equal disks
+\cite{HeppesMelissen1997}. The following sections make both parts precise.
+
+\section{An exact five-center reference configuration}
+
+Consider real parameters \(a,b,r\) and five facility locations
+\begin{equation}\label{eq:facilities}
+\begin{aligned}
+ f_0&=(\tfrac14,\tfrac12+b),
+ &f_1&=(\tfrac34,\tfrac12+b),\\
+ f_2&=(a,b),
+ &f_3&=(\tfrac12,2b-r),
+ &f_4&=(1-a,b).
+\end{aligned}
+\end{equation}
+The parameters satisfy the contact equations
+\begin{equation}\label{eq:contactequations}
+\begin{aligned}
+ a^2+b^2&=r^2,\\
+ \tfrac1{16}+(\tfrac12-b)^2&=r^2,\\
+ (\tfrac12-2a)^2+(2b-r)^2&=r^2.
+\end{aligned}
+\end{equation}
+They can be chosen within the rationally certified bounds
+\begin{equation}\label{eq:bounds}
+\begin{aligned}
+0.148247326390&\le a\le0.148247326430,\\
+0.290522730210&\le b\le0.290522730215,\\
+0.326160584003&\le r\le0.326160584004.
+\end{aligned}
+\end{equation}
+The decimal endpoints here and below are terminating decimals and hence
+exact rational numbers, not floating-point assumptions.
+
+For completeness, the exact existence certificate uses the polynomial
+\begin{equation}\label{eq:sextic}
+ P(z)=65536z^6+8192z^5+256z^4-10240z^3+352z^2-672z+425.
+\end{equation}
+There is a root \(r\) of \(P\) in the interval
+\begin{equation}\label{eq:rootbracket}
+ \frac{326160584003987}{10^{15}}
+ \le r\le
+ \frac{326160584003988}{10^{15}},
+\end{equation}
+because \(P\) has opposite signs at these exact rational endpoints.
+The remaining parameters are reconstructed from that root by
+\begin{equation}\label{eq:reconstruction}
+\begin{aligned}
+ a={}&-\frac{1}{148352}\bigl(
+ 1327104r^5+489472r^4-637376r^3\\[-2pt]
+ &\hspace{49mm}-487312r^2+62988r+20981\bigr),\\[3pt]
+ b={}&-\frac{1}{74176}\bigl(
+ 1523712r^5-141312r^4-116416r^3\\[-2pt]
+ &\hspace{49mm}-78736r^2+55836r-31371\bigr).
+\end{aligned}
+\end{equation}
+Substitution reduces each left-hand side of~\eqref{eq:contactequations},
+minus \(r^2\), to a polynomial multiple of \(P(r)\). Thus
+\eqref{eq:contactequations} holds exactly. Rational interval arithmetic
+applied to~\eqref{eq:rootbracket} and~\eqref{eq:reconstruction} yields
+\eqref{eq:bounds}. The root-existence, polynomial-reconstruction, and parameter-enclosure
+arguments are each formalized and verified in the accompanying Lean
+development.
+
+\section{Complete area coverage and strict coverage away from contacts}
+
+Define the ten distinguished contact points
+\begin{equation}\label{eq:contactset}
+\begin{aligned}
+ \cS=\{&(0,0),(1,0),(0,1),(1,1),(0,2b),(1,2b),\\
+         &(\tfrac12,1),(\tfrac12,2b),(2a,0),(1-2a,0)\}.
+\end{aligned}
+\end{equation}
+These points are not assumed to be the only locations at which an
+individual disk reaches radius \(r\). Rather, the exact covering
+certificate below ensures that \emph{some} facility is strictly closer
+than \(r\) to every point outside \(\cS\).
+
+\begin{lemma}[Exact area-covering certificate]\label{lem:cover}
+For the parameters in~\eqref{eq:contactequations}--\eqref{eq:bounds},
+all five facilities in~\eqref{eq:facilities} belong to \(\Q\), and
+\begin{equation}\label{eq:cover}
+ \forall x\in\Q,\qquad\min_{0\le i\le4}\|x-f_i\|_2\le r.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:strict-off}
+ \forall x\in\Q\setminus\cS,\qquad
+ \min_{0\le i\le4}\|x-f_i\|_2<r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Introduce the boundary and interior points
+\begin{equation}\label{eq:trianglepoints}
+\begin{aligned}
+&A=(0,0),\quad B=(2a,0),\quad C=(1-2a,0),\quad D=(1,0),\\
+&E=(0,2b),\quad G=(1,2b),\quad T=(\tfrac12,2b),\\
+&H=(0,1),\quad I=(1,1),\quad J=(\tfrac12,1),\\
+&U=(\tfrac7{20},\tfrac{51}{100}),
+ \qquad W=(\tfrac{13}{20},\tfrac{51}{100}).
+\end{aligned}
+\end{equation}
+The square is partitioned into the thirteen closed triangles listed
+in Table~\ref{tab:triangles}. Each row gives a triangle and one facility
+whose radius-\(r\) disk contains all its vertices.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Thirteen-triangle covering certificate (facility indices as in
+\eqref{eq:facilities}).}\label{tab:triangles}
+\begin{tabular}{@{}rcl@{\qquad}rcl@{}}
+\toprule
+Index & Facility & Triangle & Index & Facility & Triangle\\
+\midrule
+0 & \(f_0\) & \(TJH\) & 7  & \(f_2\) & \(AUE\)\\
+1 & \(f_0\) & \(THE\) & 8  & \(f_3\) & \(BCW\)\\
+2 & \(f_0\) & \(TEU\) & 9  & \(f_3\) & \(BWT\)\\
+3 & \(f_1\) & \(GIJ\) & 10 & \(f_3\) & \(BTU\)\\
+4 & \(f_1\) & \(GJT\) & 11 & \(f_4\) & \(CDG\)\\
+5 & \(f_1\) & \(GTW\) & 12 & \(f_4\) & \(CGW\)\\
+6 & \(f_2\) & \(ABU\) & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Indeed, the upper strip \([0,1]\times[2b,1]\) splits into two rectangles,
+each divided along a diagonal, giving triangles 0, 1, 3, and 4.
+The lower strip splits into the convex quadrilaterals \(ABTE\) and
+\(BCGT\) and the triangle \(CDG\). The point \(U\) lies in the
+interior of \(ABTE\) and \(W\) in the interior of \(BCGT\), so
+joining each to its quadrilateral's four vertices yields the remaining
+triangles. The necessary interiority and sidedness tests are polynomial
+inequalities in \(a,b\); the bounds~\eqref{eq:bounds} certify their signs.
+This is the exact partition established in Lean by
+\texttt{p5TrianglesCoverSquare\_of\_parameterBox}.
+
+At every vertex in Table~\ref{tab:triangles}, the squared distance
+to the indicated facility is at most \(r^2\). The contact
+vertices have equality, by~\eqref{eq:contactequations}. The only
+auxiliary vertices are \(U\) and \(W\); direct substitution and the
+bounds~\eqref{eq:bounds} give strict inequalities at all six relevant
+vertex--facility pairs:
+\begin{equation}\label{eq:auxiliary}
+\begin{aligned}
+ \|U-f_i\|_2^2&<r^2, &&i\in\{0,2,3\},\\
+ \|W-f_i\|_2^2&<r^2, &&i\in\{1,3,4\}.
+\end{aligned}
+\end{equation}
+All these comparisons are exact rational consequences of
+\eqref{eq:contactequations}--\eqref{eq:bounds}; they do not depend on
+numerical sampling. They are covered by the Lean vertex certificate
+\texttt{p5\_vertex\_certificate\_of\_equations}.
+
+The squared Euclidean norm is strictly convex. In particular, for
+distinct \(u,v\) and \(0<t<1\),
+\begin{equation}\label{eq:strictconvexity}
+\begin{aligned}
+\bigl\|(1-t)u+tv-f\bigr\|_2^2
+={}&(1-t)\|u-f\|_2^2+t\|v-f\|_2^2\\
+&-t(1-t)\|u-v\|_2^2.
+\end{aligned}
+\end{equation}
+It follows that any nonvertex point of a nondegenerate triangle whose
+vertices have squared distance at most \(r^2\) from \(f\) has squared
+distance strictly less than \(r^2\). Auxiliary vertices themselves
+satisfy the strict inequalities~\eqref{eq:auxiliary}. Every other
+triangle vertex belongs to \(\cS\). Consequently all points of
+\(\Q\setminus\cS\) are strictly covered, proving~\eqref{eq:strict-off}.
+All vertices are covered weakly, and convexity proves~\eqref{eq:cover}.
+Finally, the parameter bounds place each \(f_i\) in \(\Q\).
+\end{proof}
+
+\section{A simultaneous strict improvement for every finite set}
+
+Choose the following fixed perturbation directions, indexed to
+correspond to~\eqref{eq:facilities}:
+\begin{equation}\label{eq:directions}
+\begin{aligned}
+ d_0&=(-1,-648/1000),
+ &d_1&=(-381/1000,1),\\
+ d_2&=(-1,-1),
+ &d_3&=(1,350/1000),
+ &d_4&=(1,-117/1000).
+\end{aligned}
+\end{equation}
+Write \(f_i(t)=f_i+td_i\). The contact-point assignment and the
+corresponding first-order slopes
+\(m_k=(f_{i(k)}-c_k)\cdot d_{i(k)}\) are shown in
+Table~\ref{tab:slopes}. The exact bounds~\eqref{eq:bounds} imply
+\(m_k<0\) for every row.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Contact points, assigned facilities, and strictly negative
+first-order slopes.}\label{tab:slopes}
+\begin{tabular}{@{}rll@{\qquad}l@{}}
+\toprule
+\(k\) & \(c_k\) & \(i(k)\) & \(m_k=(f_{i(k)}-c_k)\cdot d_{i(k)}\)\\
+\midrule
+0 & \((0,0)\)               & 2 & \(-a-b\)\\
+1 & \((1,0)\)               & 4 & \(-a-117b/1000\)\\
+2 & \((0,1)\)               & 0 & \(37/500-81b/125\)\\
+3 & \((1,1)\)               & 1 & \(b-1619/4000\)\\
+4 & \((0,2b)\)              & 0 & \(81b/125-287/500\)\\
+5 & \((1,2b)\)              & 4 & \(-a+117b/1000\)\\
+6 & \((1/2,1)\)             & 1 & \(b-2381/4000\)\\
+7 & \((1/2,2b)\)            & 3 & \(-7r/20\)\\
+8 & \((2a,0)\)              & 2 & \(a-b\)\\
+9 & \((1-2a,0)\)            & 3 & \(2a+7b/10-7r/20-1/2\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Finite-demand strict improvement]\label{lem:finite}
+For the same exact parameters and directions, every finite
+\(V\subseteq\Q\) admits a \(t\in(0,1/10)\) for which all five
+facilities \(f_i(t)\) belong to \(\Q\) and
+\begin{equation}\label{eq:strict-finite}
+ \forall x\in V,\qquad
+ \min_{0\le i\le4}\|x-f_i(t)\|_2<r.
+\end{equation}
+Consequently, for every such \(V\) there is a feasible five-center
+radius \(q_V<r\), and hence \(R_5(V)<r\).
+\end{lemma}
+
+\begin{proof}
+For a contact point \(c_k\), its assigned facility has
+\(\|c_k-f_{i(k)}\|_2^2=r^2\), by the contact equations, and
+its slope \(m_k\) in Table~\ref{tab:slopes} is strictly negative.
+The exact squared-distance expansion gives
+\begin{equation}\label{eq:variation}
+\|c_k-f_{i(k)}(t)\|_2^2
+ =r^2+2t\,m_k+t^2\|d_{i(k)}\|_2^2.
+\end{equation}
+Therefore this contact point is strictly covered for all sufficiently
+small positive \(t\). For any \(x\in\Q\setminus\cS\),
+Lemma~\ref{lem:cover} provides a facility \(f_i\) such that
+\(\|x-f_i\|_2<r\). Continuity of
+\(t\mapsto\|x-f_i(t)\|_2\) preserves the strict inequality for all
+sufficiently small \(t\ge0\).
+
+Thus, for each \(x\in V\) there exists \(\delta_x>0\) such that
+\(x\) is strictly covered whenever \(0<t<\delta_x\). As \(V\) is
+finite, one may choose a common \(t>0\) smaller than all the relevant
+\(\delta_x\) and smaller than \(1/10\). If \(V\) is empty, any
+sufficiently small positive \(t\) suffices. Direct coordinate
+substitution into~\eqref{eq:facilities} and~\eqref{eq:directions},
+using~\eqref{eq:bounds}, shows that
+\(f_i(t)\in\Q\) for \(0\le t\le1/10\).
+This proves~\eqref{eq:strict-finite}.
+
+For nonempty \(V\), define
+\begin{equation}\label{eq:qfinite}
+ q_V=\max_{x\in V}\min_{0\le i\le4}\|x-f_i(t)\|_2.
+\end{equation}
+Because the maximum is taken over finitely many values each strictly
+below \(r\), we have \(0\le q_V<r\). For \(V=\varnothing\), take
+\(q_V=0<r\). In either case, \(q_V\) is feasible, and so
+\(R_5(V)\le q_V<r\).
+\end{proof}
+
+\section{Global optimality and proof of the theorem}
+
+The remaining ingredient is a published covering theorem, not a result
+of the finite-demand perturbation argument.
+
+\begin{proposition}[Five equal disks: published global lower bound]
+\label{prop:published}
+For the algebraic configuration~\eqref{eq:facilities}--\eqref{eq:bounds},
+any five equal closed disks covering the unit square have radius at
+least \(r\). Equivalently, \(R_5^*\ge r\).
+\end{proposition}
+
+This is the specialization of the globally optimal five-disk rectangle
+covering of Heppes and Melissen~\cite{HeppesMelissen1997} to the
+unit square and the identified algebraic five-disk branch.
+Melissen and Schuur~\cite{MelissenSchuur2000} explicitly confirm the
+global optimality of the coverings with up to five disks.
+Nurmela and \"Osterg\r{a}rd~\cite{NurmelaOstergard2000} report the
+corresponding unit-square radius as
+\(0.32616058400398728086\ldots\), consistent with the exact root
+interval~\eqref{eq:rootbracket}.
+The identification of the cited optimal branch with the exact algebraic
+parameterization in this article is part of the external published-result
+input; a separate Lean proof of that identification is not claimed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:cover} constructs five square-feasible facilities
+covering the entire unit square at radius \(r\). Thus \(R_5^*\le r\).
+Proposition~\ref{prop:published} supplies the opposite inequality
+\(R_5^*\ge r\). Consequently \(R_5^*=r\).
+
+Now let \(V\subseteq\Q\) be arbitrary and finite.
+Lemma~\ref{lem:finite} provides five square-feasible facilities and a
+feasible radius \(q_V<r\). It follows that
+\begin{equation*}
+ R_5(V)\le q_V<r=R_5^*,
+\end{equation*}
+which is~\eqref{eq:main}.
+\end{proof}
+
+\begin{remark}[Scope of the Lean verification]
+The exact algebraic construction, thirteen-triangle covering
+certificate, contact-point inequalities, common finite-demand
+perturbation, and feasibility of the moved facilities are
+formally verified in Lean~4 with Mathlib.
+
+The smallest-positive-root identification is also formally
+verified. In particular, the sextic is strictly decreasing
+on $[0,1/3]$, and the certified root lies in this interval.
+Consequently, it is the smallest positive root of the sextic.
+
+The sole external mathematical input is the global lower
+bound obtained by specializing Theorem~5, Section~8,
+page~72, of Heppes and Melissen~\cite{HeppesMelissen1997}
+to the unit square.
+
+This lower bound is represented by the explicit Lean axiom
+\begin{center}
+\texttt{heppes\_melissen\_1997\_five\_circle\_lower\_bound}.
+\end{center}
+Unlike the earlier formalization, this axiom does not include
+the identification of the certified algebraic radius with
+the smallest positive root: that identification is now
+proved separately in Lean.
+
+The conditional non-attainment theorem depends only on
+Lean's standard foundational axioms:
+\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}.
+The final literature-dependent theorem additionally uses
+the named external axiom, but no proof admissions or
+compiler-trust assumptions.
+
+The formal development therefore verifies the new
+non-attainment result relative to the published global
+optimality theorem, without claiming an independent
+formalization of that classical geometric proof.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{HeppesMelissen1997}
+A.~Heppes and H.~Melissen,
+``Covering a rectangle with equal circles,''
+\emph{Periodica Mathematica Hungarica}, vol.~34, nos.~1--2,
+pp.~65--81, 1997.
+\url{https://doi.org/10.1023/A:1004224507766}.
+Theorem~5, Section~8, p.~72.
+Official publisher: \url{https://link.springer.com/article/10.1023/A:1004224507766}.
+
+\bibitem{MelissenSchuur2000}
+J.~B.~M.~Melissen and P.~C.~Schuur,
+``Covering a rectangle with six and seven circles,''
+\emph{Discrete Applied Mathematics}, vol.~99, nos.~1--3,
+pp.~149--156, 2000.
+\url{https://doi.org/10.1016/S0166-218X(99)00130-4}.
+
+\bibitem{NurmelaOstergard2000}
+K.~J.~Nurmela and P.~R.~J.~\"Osterg\r{a}rd,
+``Covering a square with up to 30 equal circles,''
+Research Report HUT-TCS-A62, Helsinki University of Technology,
+Laboratory for Theoretical Computer Science, Espoo, Finland, 2000.
+\url{https://www.tcs.hut.fi/Publications/info/bibdb.HUT-TCS-A62.shtml}.
+
+\end{thebibliography}
+
+\end{document}

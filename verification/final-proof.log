@@ -1,0 +1,278 @@
+true
+true
+true
+PcenterP5.rootBracket_verified : rootBracketOK = true
+PcenterP5.parametersBracket_verified : parametersBracketOK = true
+PcenterP5.directionsCorners_verified : directionsCornersOK = true
+PcenterP5.every_integer_sample_has_strict_descent (a b r : ℤ) (haL : aLo ≤ a) (haH : a ≤ aHi) (hbL : bLo ≤ b)
+  (hbH : b ≤ bHi) (hrL : rLo ≤ r) (hrH : r ≤ rHi) (k : ℕ) (hk : k < 10) : slope a b r k < 0
+PcenterP5.sqDist_move (F D : Fin 5 → RealPoint) (x : RealPoint) (i : Fin 5) (t : ℝ) :
+  sqDist x (moveCenters F D t i) = sqDist x (F i) + 2 * t * dotSlope x (F i) (D i) + t ^ 2 * stepSq (D i)
+PcenterP5.strict_near_zero (f : ℝ → ℝ) (B : ℝ) (hf : ContinuousAt f 0) (h0 : f 0 < B) :
+  ∃ δ, 0 < δ ∧ ∀ (t : ℝ), 0 < t → t < δ → f t < B
+PcenterP5.negative_linear_dominates_quadratic (b c : ℝ) (hb : b < 0) (hc : 0 ≤ c) :
+  ∃ δ, 0 < δ ∧ ∀ (t : ℝ), 0 < t → t < δ → b * t + c * t ^ 2 < 0
+PcenterP5.critical_contact_escapes (F D : Fin 5 → RealPoint) (x : RealPoint) (i : Fin 5) (R : ℝ)
+  (hon : sqDist x (F i) = R ^ 2) (hslope : dotSlope x (F i) (D i) < 0) :
+  ∃ δ, 0 < δ ∧ ∀ (t : ℝ), 0 < t → t < δ → sqDist x (moveCenters F D t i) < R ^ 2
+PcenterP5.noncritical_point_stays_covered (F D : Fin 5 → RealPoint) (x : RealPoint) (i : Fin 5) (R : ℝ)
+  (hstrict : sqDist x (F i) < R ^ 2) : ∃ δ, 0 < δ ∧ ∀ (t : ℝ), 0 < t → t < δ → sqDist x (moveCenters F D t i) < R ^ 2
+PcenterP5.uniform_step_for_finite_set.{u_1} {X : Type u_1} (P : X → ℝ → Prop) (S : Finset X) :
+  (∀ x ∈ S, ∃ δ, 0 < δ ∧ ∀ (t : ℝ), 0 < t → t < δ → P x t) → ∃ δ, 0 < δ ∧ ∀ (t : ℝ), 0 < t → t < δ → ∀ x ∈ S, P x t
+PcenterP5.finite_demand_escape (F D : Fin 5 → RealPoint) (C V : Finset RealPoint) (R : ℝ)
+  (hcontacts : ∀ x ∈ C, ∃ i, sqDist x (F i) = R ^ 2 ∧ dotSlope x (F i) (D i) < 0)
+  (hrest : ∀ x ∈ V, x ∉ C → ∃ i, sqDist x (F i) < R ^ 2) :
+  ∃ t, 0 < t ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters F D t i) < R ^ 2
+PcenterP5.p5_nonattainment_from_geometry (a b R : ℝ)
+  (hactive :
+    ∀ (k : Fin 10),
+      sqDist (realTenContacts a b k) (realFiveCenters a b R (realContactAssignment k)) = R ^ 2 ∧
+        dotSlope (realTenContacts a b k) (realFiveCenters a b R (realContactAssignment k))
+            (realFiveDirections (realContactAssignment k)) <
+          0)
+  (hcomplete :
+    ∀ (x : RealPoint), inUnitSquare x → x ∉ tenContactSet a b → ∃ i, sqDist x (realFiveCenters a b R i) < R ^ 2)
+  (V : Finset RealPoint) (hV : ∀ x ∈ V, inUnitSquare x) :
+  ∃ t, 0 < t ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters (realFiveCenters a b R) realFiveDirections t i) < R ^ 2
+PcenterP5.ten_contacts_are_at_radius (a b R : ℝ) (he : fiveContactEquations a b R) (k : Fin 10) :
+  sqDist (realTenContacts a b k) (realFiveCenters a b R (realContactAssignment k)) = R ^ 2
+PcenterP5.ten_contact_slopes_are_negative (a b R : ℝ) (hb : realParameterBox a b R) (k : Fin 10) :
+  dotSlope (realTenContacts a b k) (realFiveCenters a b R (realContactAssignment k))
+      (realFiveDirections (realContactAssignment k)) <
+    0
+PcenterP5.p5_nonattainment_if_voronoi_complete (a b R : ℝ) (he : fiveContactEquations a b R)
+  (hb : realParameterBox a b R)
+  (hcomplete :
+    ∀ (x : RealPoint), inUnitSquare x → x ∉ tenContactSet a b → ∃ i, sqDist x (realFiveCenters a b R i) < R ^ 2)
+  (V : Finset RealPoint) (hV : ∀ x ∈ V, inUnitSquare x) :
+  ∃ t, 0 < t ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters (realFiveCenters a b R) realFiveDirections t i) < R ^ 2
+'PcenterP5.finite_demand_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_if_voronoi_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+PcenterP5.sqDist_mixPoint (u v f : RealPoint) (t : ℝ) :
+  sqDist (mixPoint t u v) f = (1 - t) * sqDist u f + t * sqDist v f - t * (1 - t) * sqDist u v
+PcenterP5.sqDist_mixPoint_lt (u v f : RealPoint) (R t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) (hne : u ≠ v)
+  (hu : sqDist u f ≤ R ^ 2) (hv : sqDist v f ≤ R ^ 2) : sqDist (mixPoint t u v) f < R ^ 2
+PcenterP5.inTriangle_strict_off_vertices (x u v w f : RealPoint) (R : ℝ) (hu : sqDist u f ≤ R ^ 2)
+  (hv : sqDist v f ≤ R ^ 2) (hw : sqDist w f ≤ R ^ 2) (hxu : x ≠ u) (hxv : x ≠ v) (hxw : x ≠ w)
+  (htri : inTriangle x u v w) : sqDist x f < R ^ 2
+PcenterP5.p5_geometric_completeness_from_triangles (a b R : ℝ) (hcover : p5TrianglesCoverSquare a b)
+  (hvertices : p5TriangleVertexCertificate a b R) (x : RealPoint) :
+  inUnitSquare x → x ∉ tenContactSet a b → ∃ i, sqDist x (realFiveCenters a b R i) < R ^ 2
+PcenterP5.p5_nonattainment_if_triangular_certificate (a b R : ℝ) (he : fiveContactEquations a b R)
+  (hb : realParameterBox a b R) (hcover : p5TrianglesCoverSquare a b) (hvertices : p5TriangleVertexCertificate a b R)
+  (V : Finset RealPoint) (hV : ∀ x ∈ V, inUnitSquare x) :
+  ∃ t, 0 < t ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters (realFiveCenters a b R) realFiveDirections t i) < R ^ 2
+'PcenterP5.p5_geometric_completeness_from_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_if_triangular_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PcenterP5.p5_vertex_certificate_of_equations (a b R : ℝ) (he : fiveContactEquations a b R)
+  (hb : realParameterBox a b R) : p5TriangleVertexCertificate a b R
+PcenterP5.p5_nonattainment_if_triangle_partition (a b R : ℝ) (he : fiveContactEquations a b R)
+  (hb : realParameterBox a b R) (hcover : p5TrianglesCoverSquare a b) (V : Finset RealPoint)
+  (hV : ∀ x ∈ V, inUnitSquare x) :
+  ∃ t, 0 < t ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters (realFiveCenters a b R) realFiveDirections t i) < R ^ 2
+'PcenterP5.p5_vertex_certificate_of_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_if_triangle_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+PcenterP5.inTriangle_of_barycentric (x u v w : RealPoint) (alpha beta gamma : ℝ) (ha : 0 ≤ alpha) (hb : 0 ≤ beta)
+  (hc : 0 ≤ gamma) (hsum : alpha + beta + gamma = 1) (hx : x.1 = alpha * u.1 + beta * v.1 + gamma * w.1)
+  (hy : x.2 = alpha * u.2 + beta * v.2 + gamma * w.2) : inTriangle x u v w
+PcenterP5.rectangle_diagonal_cover (xlo xhi ylo yhi : ℝ) (x : RealPoint) (hw : xlo < xhi) (hh : ylo < yhi)
+  (hxl : xlo ≤ x.1) (hxh : x.1 ≤ xhi) (hyl : ylo ≤ x.2) (hyh : x.2 ≤ yhi) :
+  inTriangle x (xhi, ylo) (xlo, yhi) (xlo, ylo) ∨ inTriangle x (xhi, ylo) (xhi, yhi) (xlo, yhi)
+PcenterP5.p5_upper_strip_covered (a b : ℝ) (hb : b < 1 / 2) (x : RealPoint) (hx : inUnitSquare x)
+  (hupper : 2 * b ≤ x.2) :
+  ∃ j,
+    have T := p5Triangle a b j;
+    inTriangle x T.v0 T.v1 T.v2
+PcenterP5.p5_right_wedge_in_triangle (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (x : RealPoint) (hxl : 1 - 2 * a ≤ x.1)
+  (hxh : x.1 ≤ 1) (hyl : 0 ≤ x.2) (hside : a * x.2 ≤ b * (x.1 - (1 - 2 * a))) :
+  inTriangle x (1 - 2 * a, 0) (1, 0) (1, 2 * b)
+PcenterP5.p5_nonattainment_if_lower_strip_partition (a b R : ℝ) (he : fiveContactEquations a b R)
+  (hb : realParameterBox a b R)
+  (hlower :
+    ∀ (x : RealPoint),
+      inUnitSquare x →
+        x.2 < 2 * b →
+          ∃ j,
+            have T := p5Triangle a b j;
+            inTriangle x T.v0 T.v1 T.v2)
+  (V : Finset RealPoint) (hV : ∀ x ∈ V, inUnitSquare x) :
+  ∃ t, 0 < t ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters (realFiveCenters a b R) realFiveDirections t i) < R ^ 2
+'PcenterP5.p5_upper_strip_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_if_lower_strip_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+PcenterP5.p5TrianglesCoverSquare_of_two_fans (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hbhalf : b < 1 / 2)
+  (hleft : p5LeftFanCovers a b) (hmiddle : p5MiddleFanCovers a b) : p5TrianglesCoverSquare a b
+PcenterP5.p5_nonattainment_if_two_fan_partitions (a b R : ℝ) (he : fiveContactEquations a b R)
+  (hb : realParameterBox a b R) (hleft : p5LeftFanCovers a b) (hmiddle : p5MiddleFanCovers a b) (V : Finset RealPoint)
+  (hV : ∀ x ∈ V, inUnitSquare x) :
+  ∃ t, 0 < t ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters (realFiveCenters a b R) realFiveDirections t i) < R ^ 2
+'PcenterP5.p5TrianglesCoverSquare_of_two_fans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_if_two_fan_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+PcenterP5.p5_inTriangle_of_cross (x u v w : RealPoint) (hdet : 0 < p5Cross u v w) (hUV : 0 ≤ p5Cross u v x)
+  (hVW : 0 ≤ p5Cross v w x) (hWU : 0 ≤ p5Cross w u x) : inTriangle x u v w
+PcenterP5.p5_quad_fan_cover (A B C D U x : RealPoint) (hAB : 0 ≤ p5Cross A B x) (hBC : 0 ≤ p5Cross B C x)
+  (hCD : 0 ≤ p5Cross C D x) (hDA : 0 ≤ p5Cross D A x) (hoAB : 0 < p5Cross A B U) (hoBC : 0 < p5Cross B C U)
+  (hoCD : 0 < p5Cross C D U) (hoDA : 0 < p5Cross D A U) (hwC : 0 < p5Cross D B U) :
+  inTriangle x A B U ∨ inTriangle x B C U ∨ inTriangle x C D U ∨ inTriangle x D A U
+PcenterP5.p5_left_fan_covered (a b R : ℝ) (hbox : realParameterBox a b R) : p5LeftFanCovers a b
+PcenterP5.p5_middle_fan_covered (a b R : ℝ) (hbox : realParameterBox a b R) : p5MiddleFanCovers a b
+PcenterP5.p5TrianglesCoverSquare_of_parameterBox (a b R : ℝ) (hbox : realParameterBox a b R) :
+  p5TrianglesCoverSquare a b
+PcenterP5.p5_nonattainment_from_contact_equations (a b R : ℝ) (he : fiveContactEquations a b R)
+  (hbox : realParameterBox a b R) (V : Finset RealPoint) (hV : ∀ x ∈ V, inUnitSquare x) :
+  ∃ t, 0 < t ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters (realFiveCenters a b R) realFiveDirections t i) < R ^ 2
+'PcenterP5.p5_left_fan_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_middle_fan_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5TrianglesCoverSquare_of_parameterBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_from_contact_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+PcenterP5.p5_radius_root_exists : ∃ r, p5RadiusLower ≤ r ∧ r ≤ p5RadiusUpper ∧ p5RadiusPolynomial r = 0
+PcenterP5.p5_contact_equations_of_radius_root (r : ℝ) (hr : p5RadiusPolynomial r = 0) :
+  fiveContactEquations (p5AOfRadius r) (p5BOfRadius r) r
+PcenterP5.p5_reconstructed_parameters_in_box (r : ℝ) (hrlo : p5RadiusLower ≤ r) (hrhi : r ≤ p5RadiusUpper) :
+  0.148247326390 ≤ p5AOfRadius r ∧
+    p5AOfRadius r ≤ 0.148247326430 ∧ 0.290522730210 ≤ p5BOfRadius r ∧ p5BOfRadius r ≤ 0.290522730215
+PcenterP5.p5_exact_contact_parameters_exist : ∃ a b r, fiveContactEquations a b r ∧ realParameterBox a b r
+PcenterP5.p5_finite_demand_strict_descent (V : Finset RealPoint) (hV : ∀ x ∈ V, inUnitSquare x) :
+  ∃ a b r t,
+    fiveContactEquations a b r ∧
+      realParameterBox a b r ∧
+        0 < t ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters (realFiveCenters a b r) realFiveDirections t i) < r ^ 2
+'PcenterP5.p5_radius_root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_contact_equations_of_radius_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PcenterP5.0.PcenterP5.p5_reconstructed_parameters_in_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PcenterP5.p5_exact_contact_parameters_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_finite_demand_strict_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PcenterP5.finite_demand_escape_with_cap (F D : Fin 5 → RealPoint) (C V : Finset RealPoint) (R cap : ℝ) (hcap : 0 < cap)
+  (hcontacts : ∀ x ∈ C, ∃ i, sqDist x (F i) = R ^ 2 ∧ dotSlope x (F i) (D i) < 0)
+  (hrest : ∀ x ∈ V, x ∉ C → ∃ i, sqDist x (F i) < R ^ 2) :
+  ∃ t, 0 < t ∧ t < cap ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters F D t i) < R ^ 2
+PcenterP5.p5_moved_centers_in_unit_square (a b r t : ℝ) (hbox : realParameterBox a b r) (ht0 : 0 ≤ t) (ht1 : t ≤ 1 / 10)
+  (i : Fin 5) : inUnitSquare (moveCenters (realFiveCenters a b r) realFiveDirections t i)
+PcenterP5.p5_nonattainment_with_small_step (a b r : ℝ) (he : fiveContactEquations a b r) (hbox : realParameterBox a b r)
+  (V : Finset RealPoint) (hV : ∀ x ∈ V, inUnitSquare x) :
+  ∃ t, 0 < t ∧ t < 1 / 10 ∧ ∀ x ∈ V, ∃ i, sqDist x (moveCenters (realFiveCenters a b r) realFiveDirections t i) < r ^ 2
+PcenterP5.p5_uniform_squared_radius_of_finite_cover (F : Fin 5 → RealPoint) (R : ℝ) (hR : 0 < R ^ 2)
+  (V : Finset RealPoint) :
+  (∀ x ∈ V, ∃ i, sqDist x (F i) < R ^ 2) → ∃ s, 0 ≤ s ∧ s < R ^ 2 ∧ ∀ x ∈ V, ∃ i, sqDist x (F i) ≤ s
+PcenterP5.p5_fixed_reference_strict_finite_demand_cover :
+  ∃ a b r,
+    fiveContactEquations a b r ∧
+      realParameterBox a b r ∧
+        ∀ (V : Finset RealPoint),
+          (∀ x ∈ V, inUnitSquare x) →
+            ∃ F, (∀ (i : Fin 5), inUnitSquare (F i)) ∧ ∃ s, 0 ≤ s ∧ s < r ^ 2 ∧ ∀ x ∈ V, ∃ i, sqDist x (F i) ≤ s
+PcenterP5.p5_fixed_reference_strict_euclidean_cover :
+  ∃ a b r,
+    fiveContactEquations a b r ∧
+      realParameterBox a b r ∧
+        ∀ (V : Finset RealPoint),
+          (∀ x ∈ V, inUnitSquare x) →
+            ∃ F,
+              (∀ (i : Fin 5), inUnitSquare (F i)) ∧
+                ∃ radius, 0 ≤ radius ∧ radius < r ∧ ∀ x ∈ V, ∃ i, √(sqDist x (F i)) ≤ radius
+PcenterP5.p5_area_candidate_covers_square (a b r : ℝ) (he : fiveContactEquations a b r)
+  (hbox : realParameterBox a b r) :
+  (∀ (i : Fin 5), inUnitSquare (realFiveCenters a b r i)) ∧
+    ∀ (x : RealPoint), inUnitSquare x → ∃ i, sqDist x (realFiveCenters a b r i) ≤ r ^ 2
+PcenterP5.p5_area_candidate_and_finite_improvement :
+  ∃ a b r,
+    fiveContactEquations a b r ∧
+      realParameterBox a b r ∧
+        (∀ (i : Fin 5), inUnitSquare (realFiveCenters a b r i)) ∧
+          (∀ (x : RealPoint), inUnitSquare x → ∃ i, sqDist x (realFiveCenters a b r i) ≤ r ^ 2) ∧
+            ∀ (V : Finset RealPoint),
+              (∀ x ∈ V, inUnitSquare x) →
+                ∃ F,
+                  (∀ (i : Fin 5), inUnitSquare (F i)) ∧
+                    ∃ radius, 0 ≤ radius ∧ radius < r ∧ ∀ x ∈ V, ∃ i, √(sqDist x (F i)) ≤ radius
+'PcenterP5.finite_demand_escape_with_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_moved_centers_in_unit_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_with_small_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_uniform_squared_radius_of_finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_fixed_reference_strict_finite_demand_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_fixed_reference_strict_euclidean_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_area_candidate_covers_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_area_candidate_and_finite_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+PcenterP5.p5AreaCoverAt (r : ℝ) : Prop
+PcenterP5.p5FiniteCoverAt (V : Finset RealPoint) (r : ℝ) : Prop
+PcenterP5.p5AreaOptimalRadius (r : ℝ) : Prop
+PcenterP5.p5GlobalFiveCircleLowerBound : Prop
+PcenterP5.p5_area_cover_at_certified_radius (a b r : ℝ) (he : fiveContactEquations a b r)
+  (hbox : realParameterBox a b r) : p5AreaCoverAt r
+PcenterP5.p5_reference_radius_gap :
+  ∃ a b r,
+    fiveContactEquations a b r ∧
+      realParameterBox a b r ∧
+        p5AreaCoverAt r ∧ ∀ (V : Finset RealPoint), (∀ x ∈ V, inUnitSquare x) → ∃ q < r, p5FiniteCoverAt V q
+PcenterP5.p5_no_finite_sample_forces_reference_radius :
+  ∃ r, p5AreaCoverAt r ∧ ∀ (V : Finset RealPoint), (∀ x ∈ V, inUnitSquare x) → ¬∀ (q : ℝ), p5FiniteCoverAt V q → r ≤ q
+PcenterP5.p5_reference_radius_optimal_of_global_lower_bound (hglobal : p5GlobalFiveCircleLowerBound) :
+  ∃ r, p5AreaOptimalRadius r
+PcenterP5.p5_nonattainment_of_global_lower_bound (hglobal : p5GlobalFiveCircleLowerBound) :
+  ∃ r, p5AreaOptimalRadius r ∧ ∀ (V : Finset RealPoint), (∀ x ∈ V, inUnitSquare x) → ∃ q < r, p5FiniteCoverAt V q
+PcenterP5.p5_no_finite_set_attains_area_optimal_radius (hglobal : p5GlobalFiveCircleLowerBound) :
+  ∃ r,
+    p5AreaOptimalRadius r ∧
+      ∀ (V : Finset RealPoint), (∀ x ∈ V, inUnitSquare x) → ¬∀ (q : ℝ), p5FiniteCoverAt V q → r ≤ q
+'PcenterP5.p5_area_cover_at_certified_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_reference_radius_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_no_finite_sample_forces_reference_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_reference_radius_optimal_of_global_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_of_global_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_no_finite_set_attains_area_optimal_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_certified_root_is_smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_exact_smallest_root_parameters_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+PcenterP5.p5_nonattainment_of_published_lower_bound (hglobal : p5PublishedLowerBound) :
+  ∃ a b r,
+    fiveContactEquations a b r ∧
+      realParameterBox a b r ∧
+        0 < r ∧
+          P5RootCertificate.P r = 0 ∧
+            (∀ (z : ℝ), 0 < z → P5RootCertificate.P z = 0 → r ≤ z) ∧
+              p5AreaOptimalRadius r ∧ ∀ (V : Finset RealPoint), (∀ x ∈ V, inUnitSquare x) → ∃ q < r, p5FiniteCoverAt V q
+PcenterP5.p5_nonattainment_exact_radius_with_published_optimality :
+  ∃ a b r,
+    fiveContactEquations a b r ∧
+      realParameterBox a b r ∧
+        0 < r ∧
+          P5RootCertificate.P r = 0 ∧
+            (∀ (z : ℝ), 0 < z → P5RootCertificate.P z = 0 → r ≤ z) ∧
+              p5AreaOptimalRadius r ∧ ∀ (V : Finset RealPoint), (∀ x ∈ V, inUnitSquare x) → ∃ q < r, p5FiniteCoverAt V q
+PcenterP5.p5_no_finite_set_attains_area_radius_with_published_result :
+  ∃ r,
+    p5AreaOptimalRadius r ∧
+      ∀ (V : Finset RealPoint), (∀ x ∈ V, inUnitSquare x) → ¬∀ (q : ℝ), p5FiniteCoverAt V q → r ≤ q
+'PcenterP5.p5_finite_cover_below_certified_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_of_published_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PcenterP5.p5_nonattainment_exact_radius_with_published_optimality' depends on axioms: [propext,
+ Classical.choice,
+ heppes_melissen_1997_five_circle_lower_bound,
+ Quot.sound]
+'PcenterP5.p5_no_finite_set_attains_area_radius_with_published_result' depends on axioms: [propext,
+ Classical.choice,
+ heppes_melissen_1997_five_circle_lower_bound,
+ Quot.sound]
+	Command being timed: "lake env lean PcenterP5.lean"
+	User time (seconds): 55.13
+	System time (seconds): 3.59
+	Percent of CPU this job got: 162%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:36.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6557940
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 218391
+	Voluntary context switches: 41320
+	Involuntary context switches: 249
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

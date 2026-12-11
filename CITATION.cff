@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite this repository when using its formal proofs."
+title: "Exact finite nonattainment of the planar five-center problem"
+type: software
+authors:
+  - family-names: Kalczynski
+    given-names: Pawel
+  - family-names: Drezner
+    given-names: Zvi
+  - family-names: Brimberg
+    given-names: Jack
+version: "1.0.0"
+repository-code: "https://github.com/csuf-dr-k/area-p-center-nonattainment-p5"
+keywords:
+  - p-center
+  - circle covering
+  - finite nonattainment
+  - formal verification
+  - Lean
+references:
+  - type: article
+    authors:
+      - family-names: Heppes
+        given-names: Aladar
+      - family-names: Melissen
+        given-names: Hans
+    title: "Covering a Rectangle With Equal Circles"
+    journal: "Periodica Mathematica Hungarica"
+    year: 1997
+    volume: "34"
+    start: 65
+    end: 81
+    doi: "10.1023/A:1004224507766"

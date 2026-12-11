@@ -1,0 +1,22 @@
+PASS: PcenterP5.p5_certified_root_is_smallest
+      Raw: Classical.choice, Quot.sound, propext
+      Normalized: Classical.choice, Quot.sound, propext
+PASS: PcenterP5.p5_exact_smallest_root_parameters_exist
+      Raw: Classical.choice, Quot.sound, propext
+      Normalized: Classical.choice, Quot.sound, propext
+PASS: PcenterP5.p5_finite_cover_below_certified_radius
+      Raw: Classical.choice, Quot.sound, propext
+      Normalized: Classical.choice, Quot.sound, propext
+PASS: PcenterP5.p5_nonattainment_of_published_lower_bound
+      Raw: Classical.choice, Quot.sound, propext
+      Normalized: Classical.choice, Quot.sound, propext
+PASS: PcenterP5.p5_nonattainment_exact_radius_with_published_optimality
+      Raw: Classical.choice, Quot.sound, heppes_melissen_1997_five_circle_lower_bound, propext
+      Normalized: Classical.choice, PcenterP5.heppes_melissen_1997_five_circle_lower_bound, Quot.sound, propext
+PASS: PcenterP5.p5_no_finite_set_attains_area_radius_with_published_result
+      Raw: Classical.choice, Quot.sound, heppes_melissen_1997_five_circle_lower_bound, propext
+      Normalized: Classical.choice, PcenterP5.heppes_melissen_1997_five_circle_lower_bound, Quot.sound, propext
+
+PASS: All six authoritative theorem dependency checks.
+PASS: No proof admissions or unexpected axioms.
+PASS: Published lower bound is the sole external input.

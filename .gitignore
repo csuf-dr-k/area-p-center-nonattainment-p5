@@ -1,0 +1,17 @@
+.lake/
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.toc
+__pycache__/
+
+verification-run/
+__pycache__/
+*.pyc
+*.synctex.gz
+
+# Retain authoritative original verification evidence.
+!verification/final-proof.log
+!verification/root-certificate.log
